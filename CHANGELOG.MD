@@ -4,7 +4,7 @@ UNRELEASED
 - Gutscheincode nur einmal gutschreiben
 - Sitzungscookie bei jeder Anmeldung erneuern
 - Ajax-Abfragen zusätzlich sichern
-- Doppelte Anführungszeichen in Template-Textausgaben korrigieren
+- Doppelte Anführungszeichen in Template-Textausgaben korrigieren (Modifier hinzugefügt)
 - Kundendaten decodiert ausgeben
 - SSL-Check aus Template entfernt
 - Boxen Bewertungen und Angebote nur anzeigen, wenn Auswahlpool größer 0 ist
