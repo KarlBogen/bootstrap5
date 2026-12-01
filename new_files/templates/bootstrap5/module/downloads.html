@@ -18,6 +18,18 @@
             {$INPUT_MAIL|replace:'<input':'<input class="form-control" id="email" aria-describedby="email_help"'|replace:"type=\"text\"":"type=\"email\""}<span class="inputRequirement">{$smarty.const.ENTRY_EMAIL_ADDRESS_TEXT}</span>
             <p id="email" class="form-text small">{#text_confirm_download#}</p>
           </div>
+          {if $VVIMG}
+            <div class="vvcode_img mb-2 stern clearfix">
+              <span class="form-label d-inline-block">{#text_sec_code#}</span><br>
+              {$VVIMG}
+            </div>
+          {/if}
+          {if $INPUT_CODE}
+            <div class="vvcode_sec mb-2 stern clearfix">
+              <label class="form-label" for="code">{#text_sec_code#}</label>
+              {$INPUT_CODE|replace:'<input':'<input id="code" class="form-control"'}<span class="inputRequirement">*</span>
+            </div>
+          {/if}
           <div class="d-flex justify-content-end">{$BUTTON_LOGIN}</div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- Captcha für Gäste-Downloadlink
 - Gutscheincode nur einmal gutschreiben
 - Sitzungscookie bei jeder Anmeldung erneuern
 - Ajax-Abfragen zusätzlich sichern
