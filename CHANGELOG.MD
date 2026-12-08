@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- $_POST-Array kontrollieren (Kundenerinnerung, Billiger gesehen, Frage zum Artikel)
 - Captcha für Gäste-Downloadlink
 - Gutscheincode nur einmal gutschreiben
 - Sitzungscookie bei jeder Anmeldung erneuern
