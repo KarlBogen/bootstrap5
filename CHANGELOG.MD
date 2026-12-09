@@ -1,5 +1,9 @@
 UNRELEASED
 
+- Smarty Modifier "versioning" für logo.gif hinzugefügt - neu in Shopversion 3.4.0
+
+
+
 
 - PostLink() - Sicherheitsabfrage hinzugefügt
 
