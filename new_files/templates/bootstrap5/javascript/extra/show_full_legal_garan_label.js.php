@@ -14,7 +14,7 @@
 
 **********************************************************************/
 if(basename($PHP_SELF) == 'checkout_confirmation.php'
-    && defined(MODULE_GUARANTEE_LABELS_STATUS) && MODULE_GUARANTEE_LABELS_STATUS == 'true'
+    && defined('MODULE_GUARANTEE_LABELS_STATUS') && MODULE_GUARANTEE_LABELS_STATUS == 'true'
     && BS5_SHOW_FULL_EU_GUARANTEE_LABEL_CHECKOUT != 'none')
 {
 ?>

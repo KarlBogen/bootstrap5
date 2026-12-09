@@ -1,6 +1,8 @@
 UNRELEASED
 
 
+
+1.2.7 [09.12.2026]
 - $_POST-Array kontrollieren (Kundenerinnerung, Billiger gesehen, Frage zum Artikel)
 - Captcha für Gäste-Downloadlink
 - Gutscheincode nur einmal gutschreiben
@@ -8,7 +10,6 @@ UNRELEASED
 - Ajax-Abfragen zusätzlich sichern
 - Doppelte Anführungszeichen in Template-Textausgaben korrigieren (Modifier hinzugefügt)
 - Kundendaten decodiert ausgeben
-- SSL-Check aus Template entfernt
 - Boxen Bewertungen und Angebote nur anzeigen, wenn Auswahlpool größer 0 ist
 - Bestandsprüfung Warenkorbbox
 - Update Bootstrap-Framework von 5.3.8 zu 5.3.9
@@ -17,21 +18,17 @@ UNRELEASED
 - Start "jquery.viewer.js" an Shopversion 3.3.1 angepasst
 - Absolute URL zum Herstellerbild
 - Hersteller Box - SQL-Query stoppt bei erstem Produkttreffer
-- Kunden-E-Mail-Verifizierung - neu in Shopversion 3.3.1
-- Klarna integriert lt. Shopversion 3.3.1
 - Modul Widerrufsformular Templateanpassung Shopversion 3.3.1
 - EU-Gewährleistung und GARAN-Label Mail-Templates aktualisiert
 - BS5-Konfiguration einen Schalter zur Steuerung (Label-Vollbild im Checkout anzeigen - nein, oben oder unten) hinzugefügt
 - noRiddle's Vollbildanzeige "Gesetzliche Gewährleistung" in Bestellbestätigung hinzugefügt (danke dafür)
-- Update verschiedene Templatedateien "source/boxes" zu Shopversion 3.3.1
-- Update Templatedatei xtc_show_category.inc.php zu Shopversion 3.3.1
+- Update verschiedene Templatedateien "source/boxes"
+- Update Templatedatei xtc_show_category.inc.php
 - EU-Gewährleistung und GARAN-Label hinzugefügt
 - Update OIL.js v1.55
-- Widerruf in Bestellhistorie hinzugefügt - neu in Shopversion 3.3.1
-- Smarty Modifier "versioning" für logo.gif hinzugefügt - neu in Shopversion 3.3.1
-- Umstellung auf neuen Compactor in Shopversion 3.3.1
+- Widerruf in Bestellhistorie hinzugefügt
 - Update PayPal für ApplePay und GooglePay
-- Modul Widerrufsformular v1.03 - Update der Templatedateien (Hinweis: ohne Smarty Modifier "versioning", weil Plugin nicht in Shopversion 3.3.0 enthalten)
+- Modul Widerrufsformular v1.03 - Update der Templatedateien
 - kleiner Anpassungen für Shopversion 3.3.1
 
 1.2.6 [18.08.2026]
