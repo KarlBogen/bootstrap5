@@ -1,5 +1,10 @@
 UNRELEASED
 
+- SSL-Check aus Template entfernt
+- Kunden-E-Mail-Verifizierung
+- Klarna integriert lt. Shopversion 3.4.0
+- Umstellung auf neuen Compactor in Shopversion 3.4.0
+
 
 
 1.2.7 [09.12.2026]
