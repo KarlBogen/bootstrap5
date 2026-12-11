@@ -1,5 +1,6 @@
 UNRELEASED
 
+- Kein Tracking und Cookie Consent Banner wenn Shop offline
 - Smarty Modifier "versioning" für logo.gif hinzugefügt - neu in Shopversion 3.4.0
 - SSL-Check aus Template entfernt
 - Kunden-E-Mail-Verifizierung
