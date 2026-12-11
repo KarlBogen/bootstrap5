@@ -1,5 +1,6 @@
 UNRELEASED
 
+- installationsspezifischer Name für Sitzungs-Cookies möglich
 
 - PostLink() - Sicherheitsabfrage hinzugefügt
 
