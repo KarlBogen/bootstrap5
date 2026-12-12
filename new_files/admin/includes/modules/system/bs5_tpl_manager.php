@@ -919,11 +919,11 @@ class bs5_tpl_manager
     //$dirs_and_files[] = $shop_path . DIR_ADMIN . 'includes/bs5_template_manager/scssphp/LICENSE.md';
     //$dirs_and_files[] = $shop_path . DIR_ADMIN . 'includes/bs5_template_manager/scssphp/README.md';
     //$dirs_and_files[] = $shop_path . DIR_ADMIN . 'includes/bs5_template_manager/scssphp/scss.inc.php';
-    // Version 1.2.7
-    $dirs_and_files[] = $shop_path . 'templates/bootstrap5/webfonts';
-    $dirs_and_files[] = $shop_path . 'templates/bootstrap5a/webfonts';
-    $dirs_and_files[] = $shop_path . 'templates/bootstrap5/source/external';
-    $dirs_and_files[] = $shop_path . 'templates/bootstrap5a/source/external';
+    // Version 1.2.8
+    //$dirs_and_files[] = $shop_path . 'templates/bootstrap5/webfonts';
+    //$dirs_and_files[] = $shop_path . 'templates/bootstrap5a/webfonts';
+    //$dirs_and_files[] = $shop_path . 'templates/bootstrap5/source/external';
+    //$dirs_and_files[] = $shop_path . 'templates/bootstrap5a/source/external';
 
     $tpl_dirs_and_files = array();
     // Beispiel Templatedateien

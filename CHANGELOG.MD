@@ -1,16 +1,8 @@
 UNRELEASED
 
-- installationsspezifischer Name für Sitzungs-Cookies möglich
-- Kein Tracking und Cookie Consent Banner wenn Shop offline
-- Smarty Modifier "versioning" für logo.gif hinzugefügt - neu in Shopversion 3.4.0
-- SSL-Check aus Template entfernt
-- Kunden-E-Mail-Verifizierung
-- Klarna integriert lt. Shopversion 3.4.0
-- Umstellung auf neuen Compactor in Shopversion 3.4.0
 
 
-
-1.2.7 [09.12.2026]
+1.2.7 [12.12.2026]
 - $_POST-Array kontrollieren (Kundenerinnerung, Billiger gesehen, Frage zum Artikel)
 - Captcha für Gäste-Downloadlink
 - Gutscheincode nur einmal gutschreiben
