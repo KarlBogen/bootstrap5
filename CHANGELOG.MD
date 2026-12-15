@@ -1,6 +1,8 @@
 UNRELEASED
 
 
+- PostLink() - Sicherheitsabfrage hinzugefügt
+
 
 1.2.7 [12.12.2026]
 - $_POST-Array kontrollieren (Kundenerinnerung, Billiger gesehen, Frage zum Artikel)

@@ -39,7 +39,7 @@ class bs5_tpl_manager
       $this->description .= '<a class="button btnbox but_green" style="text-align:center;" onclick="this.blur();" href="' . xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=' . $this->code . '&action=update') . '">Update</a><br /><br />';
     }
     $bs5_tpl = defined('BS5_CURRENT_TEMPLATE') && BS5_CURRENT_TEMPLATE != '' ? BS5_CURRENT_TEMPLATE : 'bootstrap5';
-    $this->description .= '<a class="button btnbox but_red" style="text-align:center;" onclick="return confirmLink(\'' . sprintf(MODULE_BS5_TPL_MANAGER_DELETE_CONFIRM, $bs5_tpl) . '\', \'\' ,this);" href="' . xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=' . $this->code . '&action=custom') . '">' . MODULE_BS5_TPL_MANAGER_DELETE_BUTTON . '</a><br />';
+    $this->description .= '<a class="button btnbox but_red" style="text-align:center;" onclick="return confirmPostLink(\'' . sprintf(MODULE_BS5_TPL_MANAGER_DELETE_CONFIRM, $bs5_tpl) . '\', \'\' ,this);" href="' . xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=' . $this->code . '&action=custom') . '">' . MODULE_BS5_TPL_MANAGER_DELETE_BUTTON . '</a><br />';
     $this->description .= MODULE_BS5_TPL_MANAGER_TEXT_DESCRIPTION;
     $this->sort_order = defined('MODULE_BS5_TPL_MANAGER_SORT_ORDER') ? MODULE_BS5_TPL_MANAGER_SORT_ORDER : 0;
     $this->enabled = ((defined('MODULE_BS5_TPL_MANAGER_STATUS') && MODULE_BS5_TPL_MANAGER_STATUS == 'true') ? true : false);
