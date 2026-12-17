@@ -10,7 +10,7 @@
    Released under the GNU General Public License
    --------------------------------------------------------------*/
 
-if (defined('MODULE_COOKIE_CONSENT_STATUS') && strtolower(MODULE_COOKIE_CONSENT_STATUS) == 'true') {
+if (defined('MODULE_COOKIE_CONSENT_STATUS') && strtolower(MODULE_COOKIE_CONSENT_STATUS) == 'true' && empty($shop_is_offline)) {
   $lang_links = '';
   if (!isset($lng) || (isset($lng) && !is_object($lng))) {
     require_once(DIR_WS_CLASSES . 'language.php');
