@@ -3,6 +3,9 @@
 <div id="layout_offline" style="margin-top:50px;">
   <div class="mt-4">
     {$shop_offline_msg}
+    {if $imprint_link || $privacy_link}
+      <p class="offline_links" style="text-align:center;">{$imprint_link}{if $imprint_link && $privacy_link} | {/if}{$privacy_link}</p>
+    {/if}
   </div>
   <div id="modal" class="modal modal-xl fade" tabindex="-1" aria-labelledby="title" aria-hidden="true">
     <div class="modal-dialog">
