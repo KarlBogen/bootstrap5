@@ -1,0 +1,47 @@
+{* BS5 *}
+<div class="customers_auth_account account_security_recovery_show">
+
+  <h1 class="heading bg-h">{$T.recovery_show_title}</h1>
+  <div class="row my-4">
+
+    {if !$ACCOUNT_RESTRICTED}
+      <div class="col-lg-4 d-none d-lg-block">
+        {include file="module/account_navigation.html"}
+      </div>
+    {/if}
+
+    <div class="col-12{if !$ACCOUNT_RESTRICTED} col-lg-8{/if}">
+      {if $error_message}<div class="alert alert-danger">{$error_message}</div>{/if}
+      {if $success_message}<div class="alert alert-success">{$success_message}</div>{/if}
+
+      <div class="contentbox mb-4">
+        <div class="h4 border-bottom mb-2">{$T.subline_recovery_show}</div>
+        <p>{$T.recovery_show_intro}</p>
+        <div class="card bg-secondary-subtle p-2">
+          <pre class="my-0">{foreach from=$CODES item=code}{$code}
+{/foreach}</pre>
+        </div>
+        <div class="d-grid gap-2 d-md-flex my-3">
+          {$BUTTON_DOWNLOAD|replace:'<a':'<a class="btn btn-outline-secondary px-5"'}
+          {$BUTTON_PRINT|replace:'<a':'<a class="btn btn-outline-secondary px-5"'}
+        </div>
+      </div>
+
+      {$FORM_ACTION}
+        <div class="contentbox mb-4">
+          <div class="position-relative p-2 clearfix">
+            <div class="form-check">
+              {$INPUT_SAVED|replace:'<input':'<input class="form-check-input"'}
+              <label class="form-check-label stretched-link" for="customers_auth_codes_saved">{$T.recovery_saved}</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid d-md-flex justify-content-end mb-3">
+          {$BUTTON_SUBMIT|replace:'<button':'<button class="btn btn-secondary px-5"'}
+        </div>
+      {$FORM_END}
+
+    </div>
+  </div>
+</div>

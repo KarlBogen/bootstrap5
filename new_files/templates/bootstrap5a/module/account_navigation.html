@@ -17,6 +17,11 @@
     <a class="list-group-item list-group-item-action{if strpos($smarty.server.PHP_SELF, $smarty.const.FILENAME_ACCOUNT_PASSWORD) !== false} active" aria-current="true{/if}" href="{$smarty.const.FILENAME_ACCOUNT_PASSWORD|xtc_href_link}" title="{#title_nav_password#}">
       <i class="fa fa-key me-2"></i>{#title_nav_password#}
     </a>
+    {if 'MODULE_CUSTOMERS_AUTH_STATUS'|defined && $smarty.const.MODULE_CUSTOMERS_AUTH_STATUS == 'true'}
+      <a class="list-group-item list-group-item-action{if strpos($smarty.server.PHP_SELF, $smarty.const.FILENAME_ACCOUNT_SECURITY) !== false} active" aria-current="true{/if}" href="{$smarty.const.FILENAME_ACCOUNT_SECURITY|xtc_href_link:'':'SSL'}" title="{#title_nav_account_security#}">
+        <i class="fa fa-lock me-2"></i>{#title_nav_account_security#}
+      </a>
+    {/if}
     <a class="list-group-item list-group-item-action{if (strpos($smarty.server.PHP_SELF, $smarty.const.FILENAME_ACCOUNT_HISTORY) !== false) || (strpos($smarty.server.PHP_SELF, $smarty.const.FILENAME_ACCOUNT_HISTORY_INFO) == true)} active" aria-current="true{/if}" href="{$smarty.const.FILENAME_ACCOUNT_HISTORY|xtc_href_link}" title="{#title_nav_orders#}">
       <i class="fa fa-cart-shopping me-2"></i>{#title_nav_orders#}
     </a>

@@ -123,3 +123,7 @@
 .fa-cogs:before { content: '\e847'; } /* '' */
 .fa-ban:before { content: '\e848'; }
 .fa-x-twitter:before { content: '\e849'; }
+.fa-toggle-on:before { content: '\e84a'; } /* '' */
+.fa-toggle-off:before { content: '\e84b'; } /* '' */
+.fa-paper-plane:before { content: '\e84c'; } /* '' */
+.fa-fingerprint:before { content: '\e841'; } /* '' */

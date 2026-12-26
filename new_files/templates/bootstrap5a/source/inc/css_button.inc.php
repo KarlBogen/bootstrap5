@@ -71,7 +71,7 @@ function css_button($image, $alt, $parameters = '', $submit = false)
       break;
     case 'button_delete.gif':
       // Addressbuch
-      $buttons = array('Text' => $alt, 'iconleft' => 'fa fa-xmark');
+      $buttons = array('Text' => $alt, 'iconleft' => 'fa fa-trash');
       break;
     case 'button_download.gif':
       // Produktseiten Downloads
@@ -195,12 +195,11 @@ function css_button($image, $alt, $parameters = '', $submit = false)
       $buttons = array('Text' => $alt, 'iconleft' => '', 'Class' => 'btn btn-secondary');
   }
 
+  $buttons['Class'] = empty($buttons['Class']) ? '' : $buttons['Class'];
+
   // kein Submitbutton
   if ($submit === false) {
-    $html .= '<span';
-    if (!empty($buttons['Class'])) {
-      $html .= ' class="' . $buttons['Class'] . '"';
-    }
+    $html .= '<span class="cssButton ' . $buttons['Class'] . '"';
     if (!empty($buttons['Title'])) {
       $html .= ' title="' . $buttons['Title'] . '"';
     }
@@ -210,13 +209,13 @@ function css_button($image, $alt, $parameters = '', $submit = false)
       $html .= '>';
     }
     if (!empty($buttons['iconleft'])) {
-      $html .= '<span class="' . $buttons['iconleft'] . '"></span>';
+      $html .= '<span class="cssButtonIcon"><i class="' . $buttons['iconleft'] . '"></i></span>';
     }
     if (!empty($buttons['Text'])) {
-      $html .= '<span class="mx-3">' . $buttons['Text'] . '</span>';
+      $html .= '<span class="cssButtonText mx-3">' . $buttons['Text'] . '</span>';
     }
     if (!empty($buttons['iconright'])) {
-      $html .= '<span class="' . $buttons['iconright'] . '"></span>';
+      $html .= '<span class="cssButtonIcon"><i class="' . $buttons['iconright'] . '"></i></span>';
     }
     $html .= '</span>';
   } else { // wenn Submitbutton
@@ -233,17 +232,17 @@ function css_button($image, $alt, $parameters = '', $submit = false)
     if ($submit == true || $submit == "submit") {
       $html .= ' type="submit"';
     }
-    $html .= ' title="' . $title . '">';
+    $html .= ' title="' . $title . '"><span class="cssButton ">';
     if (!empty($buttons['iconleft'])) {
-      $html .= '<span class="' . $buttons['iconleft'] . '"></span>';
+      $html .= '<span class="cssButtonIcon"><i class="' . $buttons['iconleft'] . '"></i></span>';
     }
     if (!empty($buttons['Text'])) {
-      $html .= '<span class="mx-3">' . $buttons['Text'] . '</span>';
+      $html .= '<span class="cssButtonText mx-3">' . $buttons['Text'] . '</span>';
     }
     if (!empty($buttons['iconright'])) {
-      $html .= '<span class="' . $buttons['iconright'] . '"></span>';
+      $html .= '<span class="cssButtonIcon"><i class="' . $buttons['iconright'] . '"></i></span>';
     }
-    $html .= '</button>';
+    $html .= '</span></button>';
   }
   return $html;
 }

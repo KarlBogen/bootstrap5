@@ -1,0 +1,43 @@
+{* BS5 *}
+<div class="customers_auth_account account_security_passkey_add">
+
+  <h1 class="heading bg-h">{$T.passkey_add_title}</h1>
+  <div class="row my-4">
+
+    {if !$ACCOUNT_RESTRICTED}
+      <div class="col-lg-4 d-none d-lg-block">
+        {include file="module/account_navigation.html"}
+      </div>
+    {/if}
+
+    <div class="col-12{if !$ACCOUNT_RESTRICTED} col-lg-8{/if}">
+      {if $error_message}<div class="alert alert-danger">{$error_message}</div>{/if}
+      {if $success_message}<div class="alert alert-success">{$success_message}</div>{/if}
+
+ 
+      <div class="contentbox mb-4">
+        <div class="h4 border-bottom mb-2">{$T.subline_passkey_add}</div>
+        <p>{$T.passkey_add_intro}</p>
+        {if $PASSKEY_STRONG_NOTE}<p><strong>{$PASSKEY_STRONG_NOTE}</strong></p>{/if}
+        <div class="clearfix">
+          <label class="form-label" for="customers_auth_totp_code">{$T.passkey_add_name}</label>
+          {$INPUT_NAME|replace:'<input':'<input class="form-control"'}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 float-md-end mb-3">
+        <div class="d-grid gap-2">
+          {if $PASSKEY_BUTTON}{$PASSKEY_BUTTON|replace:'<a':'<a class="btn btn-success px-5"'}{/if}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 mb-3">
+        <div class="d-grid d-md-flex">
+          {$BUTTON_BACK|replace:'<a':'<a class="btn btn-outline-secondary px-5"'}
+        </div>
+      </div>
+
+      <script src="{$SCRIPT_PASSKEY}" defer="defer"></script>
+
+    </div>
+  </div>
+</div>

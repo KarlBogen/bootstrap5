@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- neues Kundenlogin hinzugefügt
 - PostLink() - Sicherheitsabfrage hinzugefügt
 - Impressum Link anzeigen wenn Shop offline
 - installationsspezifischer Name für Sitzungs-Cookies möglich

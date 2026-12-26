@@ -76,10 +76,11 @@
             {$INPUT_CODE|replace:'<input':'<input id="code" class="form-control"'}<span class="inputRequirement">*</span>
           </div>
         {/if}
-        <div class="d-grid d-sm-flex py-3">
-          {$BUTTON_LOGIN|replace:'<button':'<button class="btn btn-secondary px-5"'}
+        <div class="d-grid col-sm-8 py-3">
+          {$BUTTON_LOGIN|replace:'<button':'<button class="btn btn-secondary px-5"'}{if $MODULE_login_buttons}{$MODULE_login_buttons}{/if}
         </div>
-        <div class=""><a class="link-secondary" href="{$LINK_LOST_PASSWORD}"><i class="fa fa-arrow-right me-2"></i>{#text_lost_password#}</a></div>
+        <div class="mb-3"><a class="link-secondary" href="{$LINK_LOST_PASSWORD}"><i class="fa fa-arrow-right me-2"></i>{#text_lost_password#}</a></div>
+        {if $MODULE_login_options}{$MODULE_login_options}{/if}
         {$FORM_END}
       </div>
     </div>

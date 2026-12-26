@@ -1,0 +1,78 @@
+{* BS5 *}
+<div class="customers_auth_login_auth">
+
+  <h1 class="heading bg-h">{$HEADING}</h1>
+
+  {if $error_message}<div class="alert alert-danger">{$error_message}</div>{/if}
+
+  <style>
+  .customers_auth_message:empty { display:none; }
+  </style>
+
+  <div class="row g-3 mt-3">
+
+    {if $SHOW_LOST}
+      <div class="col-12 col-md-6">
+        <div class="contentbox mb-4 clearfix">
+          <div class="h4 border-bottom mb-2">{$TITLE}</div>
+          <p>{$TEXT_LOST}</p>
+          <p class="font_midi"><a class="arrow link-secondary" href="{$LINK_BACK}"><i class="fa fa-arrow-right me-2"></i>{$TEXT_BACK}</a></p>
+        </div>
+      </div>
+    {else}
+      {if $HAS_TOTP}
+        <div class="col-12 col-md-6">
+          {$FORM_ACTION}
+            <div class="contentbox mb-4 clearfix">
+              <div class="h4 border-bottom mb-2">{$TITLE}</div>
+              <p>{$TEXT}</p>
+
+              <div class="clearfix mb-3">
+                <label class="form-label" for="customers_auth_totp_code">{$LABEL_CODE}</label>
+                {$INPUT_CODE|replace:'<input':'<input class="form-control"'}
+              </div>
+
+              <div class="d-grid d-md-flex mb-3">
+              {$BUTTON_SUBMIT|replace:'<button':'<button class="btn btn-secondary px-5"'}
+              </div>
+
+              <p class="font_midi"><a class="arrow link-secondary" href="{$LINK_LOST}"><i class="fa fa-arrow-right me-2"></i>{$TEXT_LINK_LOST}</a></p>
+            </div>
+          {$FORM_END}
+        </div>
+      {/if}
+
+      {if $HAS_PASSKEY}
+        <div class="col-12 col-md-6 customers_auth_login_passkey">
+          <div class="contentbox mb-4 clearfix">
+            <div class="h4 border-bottom mb-2">{$PASSKEY_TITLE}</div>
+            <p>{$PASSKEY_TEXT}</p>
+            <div class="d-grid d-md-flex mb-3">
+            {$PASSKEY_BUTTON|replace:'<a':'<a class="btn btn-success px-5"'}
+            </div>
+            <p class="customers_auth_message text-danger" role="alert" aria-live="polite" data-ca-message="1"></p>
+            <p class="font_midi" hidden="hidden" style="display:none" data-ca-unsupported="1">{$PASSKEY_UNSUPPORTED}</p>
+            {if !$HAS_TOTP}<p class="font_midi"><a class="arrow link-secondary" href="{$LINK_LOST}"><i class="fa fa-arrow-right me-2"></i>{$TEXT_LINK_LOST}</a></p>{/if}
+            <script src="{$SCRIPT_PASSKEY}" defer="defer"></script>
+          </div>
+        </div>
+      {/if}
+    {/if}
+
+    {if $LINK_RECOVERY_CODE || $LINK_RECOVERY}
+      <div class="col-12 col-md-6 customers_auth_login_recovery">
+        <div class="contentbox mb-4 clearfix">
+          {if $LINK_RECOVERY_CODE}<p class="font_midi mt_0"><a class="arrow link-secondary" href="{$LINK_RECOVERY_CODE}"><i class="fa fa-arrow-right me-2"></i>{$TEXT_RECOVERY_CODE}</a></p>{/if}
+          {if $LINK_RECOVERY}<p class="font_midi"><a class="arrow link-secondary" href="{$LINK_RECOVERY}"><i class="fa fa-arrow-right me-2"></i>{$TEXT_RECOVERY}</a></p>{/if}
+        </div>
+      </div>
+    {/if}
+
+  </div>
+
+  {$FORM_CANCEL}
+    <div class="d-grid d-md-flex">
+    {$BUTTON_CANCEL|replace:'<button':'<button class="btn btn-outline-secondary px-5"'}
+    </div>
+  {$FORM_END}
+</div>

@@ -1,0 +1,194 @@
+{* BS5 *}
+<div class="customers_auth_account account_security">
+
+  <h1 class="heading bg-h">{$T.heading}</h1>
+  <div class="row my-4">
+
+    {if !$ACCOUNT_RESTRICTED}
+      <div class="col-lg-4 d-none d-lg-block">
+        {include file="module/account_navigation.html"}
+      </div>
+    {/if}
+
+    <div class="col-12{if !$ACCOUNT_RESTRICTED} col-lg-8{/if}">
+      {if $error_message}<div class="alert alert-danger">{$error_message}</div>{/if}
+      {if $success_message}<div class="alert alert-success">{$success_message}</div>{/if}
+
+      <div class="contentbox customers_auth_level mb-4">
+        <div class="h4 border-bottom mb-2">{$T.level_title}</div>
+        <p>{$T.overview_intro}</p>
+        <p><strong>{$LEVEL_TEXT}</strong></p>
+        {if $LEVEL_STRONG}<p>{$T.level_strong_info}</p>{/if}
+        {if $LEVEL_DUTY}<p>{$T.level_duty}</p>{/if}
+        {if $PASSWORD_REMOVED}
+          <p>{$T.password_removed_menu}</p>
+          <div class="d-flex justify-content-end mt-3">
+              {$BUTTON_PASSWORD_SET|replace:'<a':'<a class="btn btn-secondary px-5"'}
+          </div>
+        {/if}
+        {if $SETUP_MODE}
+          <div class="alert alert-danger" role="alert">
+            <p><strong>{$T.setup_notice_title}</strong></p>
+            <p class="mt-2"><strong>{$T.setup_notice_text}</strong></p>
+            {if $SETUP_CAUSE}<p class="mt-3">{$SETUP_CAUSE}</p>{/if}
+            <ol class="my-3">
+              {foreach from=$SETUP_STEPS item=setup_step}
+                <li>{$setup_step.text}{if $setup_step.done} ({$T.setup_notice_done}){/if}</li>
+              {/foreach}
+            </ol>
+            <p class="mt-2">{$T.setup_notice_logoff}</p>
+          </div>
+        {/if}
+      </div>
+
+      <div class="contentbox mb-4">
+        <div class="h4 border-bottom mb-2">{$T.methods_title}</div>
+        <p>{$T.methods_intro}</p>
+        <div class="row g-3 customers_auth_row">
+          <div class="col-12 col-md-6">
+            <div class="card p-2 small h-100 customers_auth_item">
+              <p><strong>{$T.passkey_title}</strong></p>
+              <p>{$T.passkey_desc}</p>
+              {if $PASSKEY_LIST_SHOWN}
+                {if $PASSKEYS}
+                  {foreach from=$PASSKEYS item=passkey}
+                    <div class="customers_auth_item customers_auth_passkey mb-2">
+                      <p><strong>{$passkey.name}</strong></p>
+                      <p>
+                        {$passkey.added}<br />
+                        {$passkey.last_used}
+                      </p>
+                      {$passkey.form_rename}
+                        <div class="customers_auth_rename card mb-2">
+                          <div class="card-body d-flex justify-content-between">
+                            <div class="customers_auth_rename_field">{$passkey.input_name}</div>
+                            <div>
+                              <span>
+                                <button type="submit" class="btn btn-outline-secondary" title="{$T.passkey_rename_button}" aria-label="{$T.passkey_rename_button}"><span class="fa fa-rotate"></span></button>
+                              </span>
+                              {if $passkey.remove_allowed}
+                                <span class="ms-2 customers_auth_delete">
+                                  <a class="btn btn-outline-secondary" href="{$passkey.remove_url}" title="{$T.button_delete}" aria-label="{$T.button_delete}"><span class="fa fa-trash"></span></a>
+                                </span>
+                              {/if}
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                      {if !$passkey.remove_allowed}<p><span>{$passkey.remove_blocked}</span></p>{/if}
+                    </div>
+                  {/foreach}
+                {else}
+                  <p>{$T.passkey_none}</p>
+                {/if}
+              {/if}
+              {if $PASSKEY_NOTICE}<p>{$PASSKEY_NOTICE}</p>{/if}
+              {if $PASSKEY_ADD}
+                <div class="customers_auth_item_foot mt-auto">
+                  {$PASSKEY_ADD|replace:'<a':'<a class="btn btn-secondary px-5"'}
+                </div>
+              {/if}
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="card p-2 small h-100 customers_auth_item">
+              <p><strong>{$T.totp_title}</strong></p>
+              {if $TOTP_ENABLED || $HAS_TOTP}
+                <p>{$T.totp_desc}</p>
+              {/if}
+              {if $HAS_TOTP}
+                <div class="d-flex customers_auth_rename mb-2">
+                  <div class="flex-grow-1 customers_auth_rename_field"><span class="form-control h-100 customers_auth_pseudo_input" style="min-height:40px;">{$TOTP_STATUS}</span></div>
+                  {if $REMOVE_ALLOWED}
+                    <div class="of_quantity_update customers_auth_delete">
+                      <a class="btn btn-outline-secondary ms-2" href="{$TOTP_REMOVE_URL}" title="{$T.button_delete}" aria-label="{$T.button_delete}"><span class="fa fa-trash"></span></a>
+                    </div>
+                  {/if}
+                </div>
+                {if !$REMOVE_ALLOWED}<p>{$T.totp_remove_blocked}</p>{/if}
+              {elseif $TOTP_ENABLED}
+                <p>{$T.totp_off}</p>
+                <div class="customers_auth_item_foot mt-auto">
+                  {$FORM_TOTP_SETUP}
+                    <div class="mt-2">
+                      {$BUTTON_TOTP_SETUP|replace:'<button':'<button class="btn btn-secondary px-5"'}
+                    </div>
+                  {$FORM_END}
+                </div>
+              {else}
+                <p>{$T.totp_unavailable}</p>
+              {/if}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contentbox mb-4">
+        <div class="h4 border-bottom mb-2">{$T.email_title}</div>
+        <p>{$T.email_info}</p>
+        {if $EMAIL_UNVERIFIED_TEXT}
+          <div class="alert alert-danger" role="alert"><strong>{$T.email_unverified_title}</strong></div>
+          {* the text and the button stay outside the message, nova colours every span of an error message red *}
+          <div class="card p-2 small customers_auth_item mb-3">
+            <p>{$T.email_unverified_info}{if $EMAIL_VERIFY_PENDING} {$T.verify_resend_hint}{/if}</p>
+            {if $EMAIL_VERIFY_PENDING}
+              {$EMAIL_VERIFY_FORM}
+                <div class="mt-3">
+                  {$EMAIL_VERIFY_BUTTON|replace:'<button':'<button class="btn btn-secondary px-5"'}
+                </div>
+              </form>
+            {/if}
+          </div>
+        {/if}
+        <div class="row g-3 customers_auth_row">
+          {foreach from=$EMAIL_ROWS item=email_row}
+            <div class="col-12 col-md-6">
+              <div class="card p-2 small h-100 customers_auth_item">
+                <p><strong>{$email_row.title}</strong></p>
+                <p>{$email_row.desc}</p>
+                <p>
+                  {$email_row.status}
+                  {if $email_row.hint}<br />{$email_row.hint}{/if}
+                </p>
+                {if $email_row.form}
+                  <div class="customers_auth_item_foot mt-auto">
+                    {$email_row.form}
+                      {$email_row.button|replace:'<button':'<button class="btn btn-secondary px-5"'}
+                    </form>
+                  </div>
+                {/if}
+              </div>
+            </div>
+          {/foreach}
+        </div>
+      </div>
+
+      {if $SHOW_RECOVERY}
+        <div class="contentbox mb-4">
+          <div class="h4 border-bottom mb-2">{$T.recovery_title}</div>
+          {if $LINK_RECOVERY_PENDING}
+            {* the button stays outside the message, nova colours every span of an error message red *}
+            <div class="alert alert-danger customers_auth_pending" role="alert"><p><strong>{$T.recovery_pending}</strong></p></div>
+          {/if}
+          <p>{$T.recovery_desc}</p>
+          {if $RECOVERY_LEFT_TEXT}
+            <p><strong>{$RECOVERY_LEFT_TEXT}</strong></p>
+          {else}
+            <p><strong>{$T.recovery_none}</strong></p>
+          {/if}
+          {if $RECOVERY_CREATED_TEXT}
+            <p>{$RECOVERY_CREATED_TEXT} {if $RECOVERY_CONFIRMED}{$T.recovery_confirmed_yes}{else}{$T.recovery_confirmed_no}{/if}</p>
+          {/if}
+          {if $HAS_STRONG || $LINK_RECOVERY_PENDING}
+            <div class="mt-3">
+                {if $LINK_RECOVERY_PENDING}{$BUTTON_RECOVERY_PENDING|replace:'<a':'<a class="btn btn-secondary px-5"'}{/if}
+                {if $HAS_STRONG}{$BUTTON_RECOVERY_NEW|replace:'<a':'<a class="btn btn-secondary px-5"'}{/if}
+            </div>
+          {/if}
+        </div>
+      {/if}
+
+    </div>
+  </div>
+</div>

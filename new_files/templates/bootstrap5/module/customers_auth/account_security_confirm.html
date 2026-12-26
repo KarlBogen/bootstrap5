@@ -1,0 +1,67 @@
+{* BS5 *}
+<div class="customers_auth_account account_security_confirm">
+
+  <h1 class="heading bg-h">{$T.confirm_title}</h1>
+  <div class="row my-4">
+
+    {if !$ACCOUNT_RESTRICTED}
+      <div class="col-lg-4 d-none d-lg-block">
+        {include file="module/account_navigation.html"}
+      </div>
+    {/if}
+
+    <div class="col-12{if !$ACCOUNT_RESTRICTED} col-lg-8{/if}">
+      {if $error_message}<div class="alert alert-danger">{$error_message}</div>{/if}
+      {if $success_message}<div class="alert alert-success">{$success_message}</div>{/if}
+
+      <div class="contentbox customers_auth_level mb-4">
+        <div class="h4 border-bottom mb-2">{$T.subline_confirm}</div>
+        <p>{$T.confirm_intro}</p>
+        {if $CONFIRM_NO_WAY}
+          <p>{$T.confirm_no_way}</p>
+        {/if}
+      </div>
+
+      {if $FORM_PASSWORD}
+        {$FORM_ACTION}
+          <div class="contentbox mb-4">
+            <div class="mb-2 clearfix">
+              <label class="form-label" for="customers_auth_password">{$T.confirm_password}</label>
+              <div class="input-group">
+                {$INPUT_PASSWORD|replace:'<input':'<input class="form-control"'}
+                <button class="togglePw btn btn-outline-secondary fa fa-eye px-3" type="button" aria-label="{$smarty.const.BS5_TOGGLE_PWFIELD_SHOW}"></button>
+              </div>
+            </div>
+            {if $INPUT_TOTP}
+              <div class="mb-2 clearfix">
+                <label class="form-label" for="customers_auth_totp_code">{$T.confirm_totp}</label>
+                {$INPUT_TOTP|replace:'<input':'<input class="form-control"'}
+              </div>
+            {/if}
+            <p class="small">{$T.confirm_password_forgot}</p>
+          </div>
+      {/if}
+
+      {* back on the left, the ways to confirm stacked on the right; the passkey link submits nothing, so it may sit in the password form *}
+      <div class="customers_auth_back_row">
+        {if $FORM_PASSWORD || $PASSKEY_BUTTON}
+          <div class="col-12 col-md-6 float-md-end mb-3">
+            <div class="d-grid gap-2">
+              {if $FORM_PASSWORD}{$BUTTON_SUBMIT|replace:'<button':'<button class="btn btn-secondary px-5"'}{/if}
+              {if $FORM_PASSWORD && $PASSKEY_BUTTON}<div class="br_btn_alternate hstack text-secondary justify-content-center" data-ca-with-passkey="1" hidden="hidden" style="display:none"><hr class="w-25"><span class="up small mx-3">{$T.confirm_or}</span><hr class="w-25"></div>{/if}
+              {if $PASSKEY_BUTTON}{$PASSKEY_BUTTON|replace:'<a':'<a class="btn btn-success px-5"'}{/if}
+            </div>
+          </div>
+        {/if}
+        <div class="col-12 col-md-6 mb-3">
+          <div class="d-grid d-md-flex">
+            {$BUTTON_BACK|replace:'<a':'<a class="btn btn-outline-secondary px-5"'}
+          </div>
+        </div>
+      </div>
+      {if $PASSKEY_BUTTON}<script src="{$SCRIPT_PASSKEY}" defer="defer"></script>{/if}
+
+      {if $FORM_PASSWORD}{$FORM_END}{/if}
+    </div>
+  </div>
+</div>

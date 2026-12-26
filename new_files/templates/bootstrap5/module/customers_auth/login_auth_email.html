@@ -1,0 +1,41 @@
+{* BS5 *}
+<div class="customers_auth_login_auth customers_auth_login_email">
+  <h1 class="h3 bg-h">{$HEADING}</h1>
+
+  {if $error_message}<div class="alert alert-danger">{$error_message}</div>{/if}
+  {if $success_message}<div class="alert alert-success">{$success_message}</div>{/if}
+
+  <div class="row my-4 clearfix">
+    {$FORM_ACTION}
+    <div class="contentbox cf col-12 col-md-6 mb-4">
+      <div class="subline h4 border-bottom mb-4">{$smarty.const.CUSTOMERS_AUTH_LOGIN_EMAIL_REQUEST_TITLE}</div>
+      <p class="mb_20 small mb-4">{$TEXT}</p>
+      <div class="field_item_1 mb-3 clearfix">
+        <label class="form-label" for="mail">{$LABEL_EMAIL}</label>
+        {$INPUT_EMAIL|replace:'<input':'<input id="mail" class="form-control"'}
+      </div>
+      {if $VVIMG}
+        <div class="field_item_1 vvcode_img mb-3 clearfix">
+          <span class="form-label d-inline-block">{$LABEL_CAPTCHA}</span><br>
+          {$VVIMG}
+        </div>
+      {/if}
+      {if $INPUT_CODE}
+        <div class="field_item_1 vvcode_sec mb-3 clearfix">
+          <label class="form-label" for="code">{$LABEL_CAPTCHA}</label>
+          {$INPUT_CODE|replace:'<input':'<input id="code" class="form-control"'}
+        </div>
+      {/if}
+      <div class="button_row">
+        <div class="br_left">
+          <div class="br_btn_1 d-grid d-sm-flex my-4">
+            {$BUTTON_SUBMIT|replace:'cssButton':''|replace:'<button':'<button class="cssButton cssButtonColor2 btn btn-secondary px-5"'}
+          </div>
+        </div>
+      </div>
+      <p class="font_midi"><a class="arrow link-secondary" href="{$LINK_LOGIN}"><i class="fa fa-arrow-right me-2"></i>{$TEXT_LOGIN}</a></p>
+    </div>
+    {$FORM_END}
+  </div>
+
+</div>
