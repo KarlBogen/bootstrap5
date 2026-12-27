@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- Link "Passwort ändern" in Bestell-Mails entfernt
 - Button "Abbrechen" bei Offline-Anmeldung hinzugefügt
 - Newsletter abmelden, wenn Kundenkonto gelöscht wird
 - Zeitstempel des Passworts für Abgleich mit ID hinzugefügt
