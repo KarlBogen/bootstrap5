@@ -29,6 +29,15 @@
             {$INPUT_PASSWORD|replace:'<input':'<input class="form-control" aria-label="password"'}
           </div>
 
+          {if $CHECKBOX_NEWSLETTER_UNSUBSCRIBE}
+            <div class="bg-warning-subtle position-relative p-2 clearfix">
+              <div class="form-check">
+                {$CHECKBOX_NEWSLETTER_UNSUBSCRIBE|replace:'<input':'<input class="form-check-input border-secondary"'}
+                <label class="form-check-label stretched-link" for="newsletter_unsubscribe">{#text_newsletter_unsubscribe#}</label>
+              </div>
+            </div>
+          {/if}
+
           {*
             <div class="d-grid gap-2 d-sm-flex justify-content-sm-between mt-3">
               {$BUTTON_BACK|replace:'<a':'<a class="btn btn-outline-secondary"'}
