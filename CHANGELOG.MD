@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- Zeitstempel des Passworts für Abgleich mit ID hinzugefügt
 - neues Kundenlogin hinzugefügt
 - PostLink() - Sicherheitsabfrage hinzugefügt
 - Impressum Link anzeigen wenn Shop offline
