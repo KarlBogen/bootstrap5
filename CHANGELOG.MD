@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- Button "Abbrechen" bei Offline-Anmeldung hinzugefügt
 - Newsletter abmelden, wenn Kundenkonto gelöscht wird
 - Zeitstempel des Passworts für Abgleich mit ID hinzugefügt
 - neues Kundenlogin hinzugefügt
