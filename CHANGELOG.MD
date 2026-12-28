@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- Admin Account-Mails werden ohne Passwort gesendet
 - Link "Passwort ändern" in Bestell-Mails entfernt
 - Button "Abbrechen" bei Offline-Anmeldung hinzugefügt
 - Newsletter abmelden, wenn Kundenkonto gelöscht wird
