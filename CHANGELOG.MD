@@ -1,6 +1,7 @@
 UNRELEASED
 
 
+- Passwort abfragen, wenn Kunde E-Mailadresse wechselt
 - Admin Account-Mails werden ohne Passwort gesendet
 - Link "Passwort ändern" in Bestell-Mails entfernt
 - Button "Abbrechen" bei Offline-Anmeldung hinzugefügt
